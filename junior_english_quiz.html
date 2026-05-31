@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中学英語100問クイズ</title>
+<style>
+body{font-family:sans-serif;max-width:700px;margin:auto;padding:15px;background:#f4f4f4}
+.card{background:white;padding:20px;border-radius:12px}
+button{display:block;width:100%;padding:12px;margin:8px 0;font-size:18px}
+#q{font-size:30px;font-weight:bold;margin:20px 0;text-align:center}
+#ad{margin-top:20px;padding:15px;border:2px dashed #999;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>中学英語クイズ（100問）</h1>
+<div>問題 <span id="num">1</span>/10</div>
+<div>スコア: <span id="score">0</span></div>
+<div id="q"></div>
+<div id="choices"></div>
+<div id="result"></div>
+<div id="ad">広告スペース</div>
+</div>
+<script>
+const words=[["apple", "りんご"], ["dog", "犬"], ["cat", "猫"], ["book", "本"], ["pen", "ペン"], ["car", "車"], ["bus", "バス"], ["train", "電車"], ["school", "学校"], ["teacher", "先生"], ["student", "生徒"], ["water", "水"], ["milk", "牛乳"], ["bread", "パン"], ["egg", "卵"], ["fish", "魚"], ["bird", "鳥"], ["house", "家"], ["room", "部屋"], ["door", "ドア"], ["window", "窓"], ["table", "テーブル"], ["chair", "椅子"], ["bed", "ベッド"], ["bag", "かばん"], ["shoe", "靴"], ["hat", "帽子"], ["park", "公園"], ["river", "川"], ["mountain", "山"], ["sea", "海"], ["sun", "太陽"], ["moon", "月"], ["star", "星"], ["friend", "友達"], ["family", "家族"], ["father", "父"], ["mother", "母"], ["brother", "兄弟"], ["sister", "姉妹"], ["eat", "食べる"], ["drink", "飲む"], ["sleep", "眠る"], ["walk", "歩く"], ["run", "走る"], ["swim", "泳ぐ"], ["study", "勉強する"], ["read", "読む"], ["write", "書く"], ["listen", "聞く"], ["speak", "話す"], ["play", "遊ぶ"], ["watch", "見る"], ["buy", "買う"], ["make", "作る"], ["open", "開ける"], ["close", "閉める"], ["help", "助ける"], ["work", "働く"], ["live", "住む"], ["happy", "幸せな"], ["sad", "悲しい"], ["big", "大きい"], ["small", "小さい"], ["new", "新しい"], ["old", "古い"], ["good", "良い"], ["bad", "悪い"], ["hot", "暑い"], ["cold", "寒い"], ["fast", "速い"], ["slow", "遅い"], ["beautiful", "美しい"], ["easy", "簡単な"], ["difficult", "難しい"], ["morning", "朝"], ["afternoon", "午後"], ["evening", "夕方"], ["night", "夜"], ["today", "今日"], ["tomorrow", "明日"], ["yesterday", "昨日"], ["time", "時間"], ["day", "日"], ["week", "週"], ["month", "月"], ["year", "年"], ["food", "食べ物"], ["music", "音楽"], ["movie", "映画"], ["game", "ゲーム"], ["computer", "コンピュータ"], ["phone", "電話"], ["picture", "写真"], ["letter", "手紙"]];
+let score=0;
+let count=0;
+let current;
+
+function shuffle(a){return a.sort(()=>Math.random()-0.5);}
+
+function nextQ(){
+ if(count>=10){
+  document.body.innerHTML=`<div class="card"><h1>結果</h1>
+  <h2>${score} / 10</h2>
+  <p>正答率 ${Math.round(score*10)}%</p>
+  <button onclick="location.reload()">もう一度挑戦</button></div>`;
+  return;
+ }
+ document.getElementById("num").textContent=count+1;
+ const pair=words[Math.floor(Math.random()*words.length)];
+ const engToJap=Math.random()<0.5;
+ current={pair,engToJap};
+ let question=engToJap ? pair[0] : pair[1];
+ let answer=engToJap ? pair[1] : pair[0];
+
+ let options=[answer];
+ while(options.length<4){
+   const p=words[Math.floor(Math.random()*words.length)];
+   const c=engToJap ? p[1] : p[0];
+   if(!options.includes(c)) options.push(c);
+ }
+ shuffle(options);
+
+ document.getElementById("q").textContent=question;
+ const box=document.getElementById("choices");
+ box.innerHTML="";
+ options.forEach(o=>{
+   const b=document.createElement("button");
+   b.textContent=o;
+   b.onclick=()=>check(o,answer);
+   box.appendChild(b);
+ });
+}
+
+function check(sel,ans){
+ count++;
+ if(sel===ans){score++;document.getElementById("result").textContent="⭕ 正解";}
+ else{document.getElementById("result").textContent="❌ 正解: "+ans;}
+ document.getElementById("score").textContent=score;
+ setTimeout(nextQ,800);
+}
+nextQ();
+</script>
+</body>
+</html>
